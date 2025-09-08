@@ -155,7 +155,7 @@ Some extra configuration is required to make Equilibrium work with a Harmony rem
   - `0xc3ec01` are bytes 2-4 of the message the remote sends via RF (this is based on the protocol the Harmony Companion uses).
 
 - `keymap_default.json` for when no scene is active and `keymap_<name>.json` for each individual key map (multiple scenes can use the same key map, if applicable).
-  - At the moment, you have to create these yourself and assign them to a remote via their name (more in [creating scenes](#4-creating-scenes))
+  - At the moment, you have to create these yourself and assign them to a remote via their name (more in [creating scenes](https://github.com/LeoKlaus/Equilibrium/wiki/Usage#creating-scenes))
   - Equilibrium can suggest a key map for each scene based on the associated devices and your remote.
 
 - `keymap_scenes.json` containing the buttons on the remotes used to start the scene and their respective ids (you can obviously only create this one _after_ setting up scenes). For example:
