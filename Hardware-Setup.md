@@ -36,6 +36,8 @@ Currently, all the pins used are hardcoded like this:
 
 If you need an overview of the pins on your Pi, you can use [this one](https://pinout.xyz/pinout/spi) (AFAIK, the pinout is the same for all Pis). For my first tests I used jumper wires but quickly moved on to a custom PCB.
 
+Once you're done here, continue with the [Software setup](https://github.com/LeoKlaus/Equilibrium/wiki/Software-Setup).
+
 # Case and PCB
 
 I also designed a PCB and matching case that you can order/3D-print. All files are available in the [Extras directory](https://github.com/LeoKlaus/Equilibrium/tree/main/Extras).
