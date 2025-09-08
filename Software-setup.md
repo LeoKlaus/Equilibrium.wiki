@@ -1,6 +1,6 @@
 I'm using Raspberry Pi OS lite as a base, but pretty much any Linux distro should work.
 
-## Dependencies
+### Dependencies
 - Bluez (for bluetooth keyboard emulation, should be preinstalled)
 - PiGPIO (for GPIO access, should be preinstalled on any Pi OS)
 - Python/Pip
