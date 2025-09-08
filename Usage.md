@@ -1,10 +1,3 @@
-## Overview and basic concept
-
-Equilibrium is designed to work like Logitechs Harmony series of universal remotes. This means that you configure devices and scenes ("Activities" in Harmony).
-- A device represents a single device in your media cabinet, like a TV, Bluray player or Soundbar.
-- A scene represents an activity you want to perform, like "Watching a Bluray" and contains a start- and stop-sequence of actions (like turn on tv, switch to input HDMI 3, turn on Bluray player).
-- The remotes button mappings change depending on the current context (like the navigation buttons controlling the Bluray player during the "Watch Bluray" scene and the TV during the "Watch TV" scene)
-
 **Info:** The screenshots in this guide are from the WebUI and may not exactly match the UI in the mobile apps (especially the iOS one). The general structure is the same, though and you shouldn't have any issues finding the relevant buttons.
 
 #### UI
