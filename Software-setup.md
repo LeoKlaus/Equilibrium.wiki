@@ -110,3 +110,59 @@ To automatically start it whenever the Pi boots:
 ``` bash
 sudo systemctl enable equilibrium
 ```
+
+### Configuration/Backups
+
+The entire config and local database are stored in the `config` directory within the `Equilibrium` directory.
+If you want to create a backup or transfer your configuration, copying the config directory is sufficient.
+
+
+### Using your original Harmony remote with Equilibrium:
+
+Some extra configuration is required to make Equilibrium work with a Harmony remote:
+
+- `rf_addresses.json`, containing the addresses your remote uses, for example: 
+    ``` json
+    [
+        "08529258cb",
+        "00529258cb"
+    ]
+    ```
+  To determine the address of your Harmony remote, stop Equilibrium and use the provided helper (the Harmony Hub your remote is connected to has to be on for this):<br>
+  ``` bash
+  python RfManager/getRemoteAddress.py 
+  ```
+  When instructed to do so, press the "Pair/Reset" button on the back of the hub, the output should look like this:
+  ```
+  Listening, press the pair button on your hub now.
+  The remote RF24 address is
+  08529258cb
+  00529258cb
+  Done
+  ```
+  Now copy the two addresses and save them as a json array to `config/rf_addresses.json` to look like the example above.<br><br>
+
+- `remote_keymap.json`, containing the names, types and rf_commands of the buttons. A full example for the Harmony Companion remote can be found in [Extras/Config Examples](https://github.com/LeoKlaus/Equilibrium/tree/main/Extras/Config%20Examples/remote_keymap.json). If you use the Harmony Companion remote, you can just copy that one.
+  A single button should look like this:
+  ``` json
+  "Off": {
+        "button": "power_off",
+        "rf_command": "0xc3ec01"
+  }
+  ```
+  - Where `Off` is the name of the button (to be used in keymaps)
+  - `power_off` is the type of button (see [RemoteButton](https://github.com/LeoKlaus/Equilibrium/tree/main/Api/models/RemoteButton.py) for available keys), this is used by Equilibrium to suggest key maps when creating scenes.
+  - `0xc3ec01` are bytes 2-4 of the message the remote sends via RF (this is based on the protocol the Harmony Companion uses).
+
+- `keymap_default.json` for when no scene is active and `keymap_<name>.json` for each individual key map (multiple scenes can use the same key map, if applicable).
+  - At the moment, you have to create these yourself and assign them to a remote via their name (more in [creating scenes](#4-creating-scenes))
+  - Equilibrium can suggest a key map for each scene based on the associated devices and your remote.
+
+- `keymap_scenes.json` containing the buttons on the remotes used to start the scene and their respective ids (you can obviously only create this one _after_ setting up scenes). For example:
+  ``` json
+  {
+    "Music": 2,
+    "TV": 3,
+    "Movie": 1
+  }
+  ```
