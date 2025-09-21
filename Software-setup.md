@@ -166,3 +166,26 @@ Some extra configuration is required to make Equilibrium work with a Harmony rem
     "Movie": 1
   }
   ```
+
+  ### Home Assistant Integration
+
+  Equilibrium now offers a way to control Home Assistant entities. At the moment, only lights are supported and the only configurable actions are power toggle and brightness up/down.
+
+  To enable the HA integration, you have to create `config/ha_credentials.json` and populate it with the following info:
+  > [!TIP]
+  > To create a long lived access token, open the HA web UI, click on your name in the lower left, then on security in the top bar, scroll down to the very bottom and click "CREATE TOKEN".
+
+  ``` json
+  {
+    "url": <your-home-assistant-server>/api,
+    "token": <your-long-lived-token>
+  }
+  ```
+  for example:
+  ``` json
+  {
+    "url": "http://192.168.27.245:8123/api",
+    "token": "eyJ...9-4BEo"
+  }
+  ```
+  And restart Equilibrium.
