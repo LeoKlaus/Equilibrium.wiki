@@ -82,8 +82,8 @@ The following information can be stored for a command:
   - Network, which sends a network request to the given host (GET/POST/PATCH/PUT/DELETE/HEAD are available). This can be used to integrate all sorts of apis.
   - Bluetooth, which sends a single keystroke to the currently connected Bluetooth device (more under [Bluetooth](#bluetooth))
   - Integration, which controls a [Home Assistant](https://www.home-assistant.io) entity (currently only basic controls of lights are supported).
-  > [!IMPORTANT]
-  > To use the HA integration, you have to configure the Home Assistant API first. See [Home Assistant integration](https://github.com/LeoKlaus/Equilibrium/wiki/Software-setup#home-assistant-integration) for details.
+> [!IMPORTANT]
+> To use the HA integration, you have to configure the Home Assistant API first. See [Home Assistant integration](https://github.com/LeoKlaus/Equilibrium/wiki/Software-setup#home-assistant-integration) for details.
 
 - Button, which is the button on your remote this command best matches. This is used to determine the commands position in the UI and to suggest keymaps.
 
