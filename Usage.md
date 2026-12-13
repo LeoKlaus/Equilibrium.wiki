@@ -30,6 +30,23 @@ To start or stop a scene, press the [corresponding button](#keymaps) on the remo
 To control a scene or a device, use your remote or click on it in the "Scenes" or "Devices" tab and use the buttons to send commands:
 ![Scene controls](Images/Scene-Detail.png)
 
+Rocker buttons (plus and minus) repeat while you hold them, so you can ramp the volume up or down.
+
+While a scene is active, tap its name in the bar at the bottom of the app to open its controls in a sheet. If a device didn't switch on or is on the wrong input, the "Fix" menu in the toolbar allows you to re-send power and input commands.
+
+### Customizing the control layout
+
+Every scene and device has a control layout: the grid of buttons, d-pad, volume rocker, transport controls, number pad and color buttons you see when you open it. By default the hub generates one from the commands it has. You can change the layout in the apps and web UI:
+
+1. Open a scene or device and tap the pencil icon, then "Edit layout".
+2. Tap a component to select it, then drag to move it. "Add" puts a new component on the page and "Remove" deletes the selected one.
+3. Use the Columns and Rows steppers below the layout to change the size of the page's grid.
+4. Use "Add page" and "Remove page" above the layout to add or remove pages (up to 8).
+5. Tap a component once to select it, then tap a button inside it to choose which command it sends and, optionally, its label and an icon. The icon can be one of your uploaded images or a symbol from the built-in catalogue, which you can browse by category or search.
+6. Save with the checkmark, or cancel with the cross. The reset button goes back to the generated layout.
+
+The layout is stored on the hub and synced between devices. It is also available through the API (`GET`, `PUT` and `DELETE` on `/scenes/{id}/layout` and `/devices/{id}/layout`, and `/layout/components` for the available component types).
+
 
 ## Setup
 
