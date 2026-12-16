@@ -1,3 +1,49 @@
+> [!NOTE]  
+> Installation has only been tested on fresh installs of recent Raspberry Pi OS Lite. Other Linux Distros should work as well with minor changes.
+
+## Setup Script / Docker (recommended)
+
+Equilibrium can now run as a Docker container. An automated setup script guiding you through the initial installation is available [here](https://raw.githubusercontent.com/LeoKlaus/Equilibrium/main/scripts/setup_host.sh).
+
+You can also pipe it right into bash if you like to live dangerously.
+``` bash
+curl -fsSL https://raw.githubusercontent.com/LeoKlaus/Equilibrium/main/scripts/setup_host.sh | bash
+```
+
+The script will take care of all the requirements on the host system, install Docker if necessary, help you configure the Harmony Companion remote (if you have one) and create a compose file for the container.
+
+## Manual Setup (Docker)
+
+### Prerequisites
+
+If you prefer to set up the container yourself, make sure these requirements are met:
+- Recent version of Docker with compose
+- SPI enabled [see SPI](###SPI)
+- Two IR overlays in the boot config.txt, for example:
+  ```
+  dtoverlay=gpio-ir-tx,gpio_pin=18
+  dtoverlay=gpio-ir,gpio_pin=17
+  ```
+- Bluez installed and `bluetoothd` running
+
+### Setup
+
+Then download the example [docker-compose.yml](https://github.com/LeoKlaus/Equilibrium/blob/main/docker-compose.yml), tweak it to your liking and start the container.
+
+### Pairing the Harmony Companion remote (optional)
+
+The easiest way to pair the remote is to use the containers built in pairing script:
+``` bash
+sudo docker run --rm -it --privileged -v /dev:/dev -v "$(pwd)/config:/app/config" --entrypoint python ghcr.io/leoklaus/equilibrium:latest -m rf_manager.discover_remote_address
+```
+
+It'll guide you through the setup and write the config automatically. If that doesn't work, you can use another version that works with the original Hub:
+``` bash
+sudo docker run --rm -it --privileged -v /dev:/dev -v "$(pwd)/config:/app/config" --entrypoint python ghcr.io/leoklaus/equilibrium:latest -m rf_manager.get_remote_address
+```
+
+## Manual Setup (Bare Metal)
+
 I'm using Raspberry Pi OS lite as a base, but pretty much any Linux distro should work.
 
 ### Dependencies
