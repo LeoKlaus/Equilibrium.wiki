@@ -3,8 +3,8 @@
 #### UI
 
 For general use, I recommend using the WebUI (available at http://<your-hub-ip>:8000/ui/) or the iOS/Android app for Equilibrium.
-- The iOS app is available through TestFlight here: https://testflight.apple.com/join/dyzEZYMs<br>If you want to take a look at the source code or build it yourself, you can check out the [Equilibrium-iOS repo](https://github.com/LeoKlaus/Equilibrium-iOS).
-- The Android app is only [available as an APK](https://github.com/LeoKlaus/Equilibrium-Flutter/releases/latest), as I currently don't have a Play Store developer account.<br>The source code for the Android app and WebUI is available in [Equilibrium-Flutter](https://github.com/LeoKlaus/Equilibrium-Flutter)(contributions are very welcome).
+- The iOS app is available through TestFlight here: https://testflight.apple.com/join/dyzEZYMs
+- The source code for the apps and WebUI is available in [Equilibrium-KMP](https://github.com/LeoKlaus/Equilibrium-KMP)(contributions are very welcome).
 
 
 #### API
